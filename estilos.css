@@ -120,6 +120,21 @@ main li {
     margin-bottom: 0.5rem;
 }
 
+dl {
+    margin: 1rem 0;
+}
+
+dt {
+    font-weight: bold;
+    color: #111;
+    margin-top: 0.5rem;
+}
+
+dd {
+    margin-left: 1rem;
+    color: #444;
+}
+
 a {
     color: #0056b3;
 }
