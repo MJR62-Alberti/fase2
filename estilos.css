@@ -40,3 +40,11 @@ nav a[aria-current="page"] {
     background-color: #333;
     color: #ffcc00;
 }
+
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+    background-color: #fff;
+    border-radius: 6px;
+}
