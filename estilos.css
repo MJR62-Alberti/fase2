@@ -48,3 +48,21 @@ main {
     background-color: #fff;
     border-radius: 6px;
 }
+
+h1 {
+    font-size: 2rem;
+    margin-top: 0;
+    color: #111;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-top: 2rem;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 0.3rem;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin: 0.5rem 0;
+}
