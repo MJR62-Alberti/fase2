@@ -135,6 +135,22 @@ dd {
     color: #444;
 }
 
+strong {
+    color: #111;
+}
+
+code {
+    background-color: #f0f0f0;
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+time {
+    color: #555;
+}
+
 a {
     color: #0056b3;
 }
