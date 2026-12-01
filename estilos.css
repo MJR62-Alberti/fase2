@@ -6,3 +6,15 @@ body {
     margin: 0;
     padding: 0;
 }
+
+header {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 1rem 2rem;
+}
+
+header p {
+    margin: 0 0 0.5rem 0;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
