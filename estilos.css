@@ -7,6 +7,22 @@ body {
     padding: 0;
 }
 
+a[href="#main-content"] {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background-color: #ffcc00;
+    color: #111;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    z-index: 100;
+}
+
+a[href="#main-content"]:focus {
+    left: 1rem;
+    top: 1rem;
+}
+
 header {
     background-color: #1a1a1a;
     color: #fff;
