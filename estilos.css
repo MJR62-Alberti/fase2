@@ -143,3 +143,14 @@ a[href="#main-content"]:focus-visible {
     padding: 0.5rem 0.75rem;
     z-index: 10;
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
