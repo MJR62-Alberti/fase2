@@ -1,0 +1,41 @@
+{
+  "competition": {
+    "id": 2014,
+    "name": "Primera Division",
+    "code": "PD",
+    "area": {
+      "name": "Spain",
+      "code": "ESP"
+    }
+  },
+  "source": "football-data.org",
+  "teams": [
+    {
+      "id": 86,
+      "name": "Real Madrid CF",
+      "shortName": "Real Madrid",
+      "tla": "RMA",
+      "crest": "https://crests.football-data.org/86.png",
+      "founded": 1902,
+      "clubColors": "White / Blue"
+    },
+    {
+      "id": 81,
+      "name": "FC Barcelona",
+      "shortName": "FC Barcelona",
+      "tla": "FCB",
+      "crest": "https://crests.football-data.org/81.png",
+      "founded": 1899,
+      "clubColors": "Red / Navy Blue"
+    },
+    {
+      "id": 78,
+      "name": "Club Atlético de Madrid",
+      "shortName": "Atleti",
+      "tla": "ATM",
+      "crest": "https://crests.football-data.org/78.png",
+      "founded": 1903,
+      "clubColors": "Red / White / Blue"
+    }
+  ]
+}
