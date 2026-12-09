@@ -1,80 +1,75 @@
 # Fútbol Data LaLiga — Proyecto de Lenguaje de Marcas
 
-Portal web estático de información y seguimiento de la Primera División de España (LaLiga) construido con HTML5 semántico y CSS moderno a partir de los datos de la API `football-data.org`.
+Portal web estático de información y seguimiento de la Primera División de España (LaLiga), construido con HTML5 semántico y CSS moderno a partir de datos estructurados de la API `football-data.org`.
 
 ## Lenguajes y estándares
 
-* **HTML5:** Lenguaje de marcado utilizado para estructurar las páginas (`index.html`, `catalogo.html`, `comparativa.html`, `sobre-los-datos.html`, `propuesta.html` y las fichas en `fichas/`). Estándar vivo mantenido por el **WHATWG** (y con especificación de referencia W3C).
-* **CSS3 (CSS moderno):** Lenguaje de hojas de estilo usado en `estilos.css` para el diseño *mobile-first*, maquetación con Grid/Flexbox, variables personalizadas (`:root`), adaptación a modo oscuro (`prefers-color-scheme`) y accesibilidad/validación visual. Mantenido por el **W3C** (CSS Working Group).
-* **JSON:** Formato ligero de intercambio de datos estructurados empleado en `datos/sample.json` y en la documentación de transformación de datos de la API. Especificado en **RFC 8259** y **ECMA-404** (mantenido por **IETF / Ecma International**).
-* **Markdown:** Lenguaje ligero de marcado utilizado en este `README.md` para documentar el proyecto. Especificado bajo **CommonMark** (y extensiones como GFM), impulsado por la comunidad de **CommonMark / GitHub**.
-* **RSS / Atom (si aplica el canal de sindicación):** Estándar XML de sindicación de contenidos (`RSS 2.0` mantenido por **Harvard Law / RSS Advisory Board**, o `Atom 1.0` en **RFC 4287** mantenido por el **IETF**).
+* **HTML5:** Lenguaje de marcado utilizado para estructurar las páginas del sitio (`index.html`, `catalogo.html`, `comparativa.html`, `sobre-los-datos.html`, `propuesta.html` y las fichas individuales en `fichas/`). Es un estándar vivo mantenido por el **WHATWG** (con especificación de referencia del **W3C**).
+* **CSS3 (CSS moderno):** Lenguaje de hojas de estilo empleado en `estilos.css` para el diseño *mobile-first*, maquetación con Grid y Flexbox, variables personalizadas (`:root`), adaptación automática a modo oscuro (`prefers-color-scheme`), foco visible (`:focus-visible`) y validación visual (`:user-invalid`). Mantenido por el **W3C** (CSS Working Group).
+* **JSON:** Formato ligero de intercambio de datos estructurados utilizado en `datos/sample.json` y en la documentación de transformación de datos de la API. Estandarizado en **RFC 8259** y **ECMA-404**, mantenido por el **IETF** y **Ecma International**.
+* **Markdown:** Lenguaje ligero de marcado usado en este `README.md` para documentar el proyecto. Especificado bajo **CommonMark** (y extensiones como GitHub Flavored Markdown), impulsado por la comunidad de **CommonMark** y **GitHub**.
 
 ## Estructura del proyecto
 
-* `index.html`: Portada del sitio con presentación de la fuente de datos, acceso rápido a equipos destacados y enlace al canal de sindicación.
-* `catalogo.html`: Catálogo de equipos con escudo, posición, puntos, goles a favor y enlace a su ficha individual.
-* `comparativa.html`: Tabla comparativa de rendimiento estadístico de equipos destacados con cabeceras de fila/columna y fila final de totales.
-* `sobre-los-datos.html`: Detalles sobre la API, condiciones de uso y ejemplo de transformación de un objeto JSON a HTML semántico.
-* `propuesta.html`: Formulario estructurado en grupos (`<fieldset>`/`<legend>`) con validación nativa en el navegador para proponer nuevos equipos.
-* `fichas/`: Páginas individuales dedicadas a cada equipo, manteniendo una estructura común.
+* `index.html`: Portada del sitio con la presentación del portal, la fuente de datos y el acceso a equipos destacados.
+* `catalogo.html`: Catálogo de equipos de LaLiga con escudo, posición, puntos, goles a favor y enlace a cada ficha detallada.
+* `comparativa.html`: Tabla comparativa de estadísticas de equipos destacados con cabeceras de fila y columna (`scope`) y fila de totales generales.
+* `sobre-los-datos.html`: Información de la API `football-data.org`, condiciones de uso y ejemplo de transformación de JSON a HTML semántico.
+* `propuesta.html`: Formulario estructurado en grupos (`<fieldset>` y `<legend>`) con etiquetas asociadas y validación nativa del navegador para proponer nuevos equipos.
+* `fichas/`: Fichas individuales de cada equipo (`real-madrid.html`, `fc-barcelona.html`, `atletico-madrid.html`, etc.) con estructura homogénea.
 * `datos/sample.json`: Muestra en formato JSON con estructura de ejemplo basada en `football-data.org`.
-* `assets/img/`: Escudos e imágenes de los equipos en formato PNG.
-* `estilos.css`: Hoja de estilos externa con diseño *mobile-first*, variables CSS y soporte de tema claro y oscuro.
+* `assets/img/` y `assets/media/`: Escudos de los equipos en PNG (rutas en minúscula) y recursos multimedia del proyecto.
+* `estilos.css`: Hoja de estilos externa con enfoque *mobile-first*, variables CSS, tema claro/oscuro y reglas responsivas.
 
 ## Decisiones de HTML, multimedia y accesibilidad
 
-* **Marcado semántico y coherencia:** Se emplean `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>` con `<figcaption>`, `<table>` (con `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `scope="col"` y `scope="row"`) y listas de definición (`<dl>`, `<dt>`, `<dd>`) junto con `<time>`. Las fichas y bloques repetitivos siguen la misma estructura para facilitar la lectura y el mantenimiento.
-* **Multimedia:** Las imágenes de `assets/img/` incluyen atributo `alt` descriptivo, dimensiones explícitas (`width` y `height`) y se agrupan con `<figcaption>` cuando llevan pie. *(Si incluyes vídeo o audio, indica aquí el elemento con `controls` y su alternativa textual/transcripción).*
-* **Accesibilidad:** Enlace de salto al contenido principal (`#main-content`) visible al recibir foco por teclado, indicación de la página activa con `aria-current="page"`, etiqueta descriptiva en `<nav aria-label="Navegación principal">` y `:focus-visible` definido.
-* **Formulario:** Agrupación lógica con `<fieldset>` y `<legend>`, asociación explícita `<label for="...">` e `id`, y restricciones nativas (`required`, `maxlength="3"`, `min`, `max`, `type="url"`, `type="number"`, `type="date"`).
+* **Marcado semántico y coherencia:** Cada bloque se marca según su función real: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>` con `<figcaption>`, tablas accesibles con `<caption>`, `<thead>`, `<tbody>`, `<tfoot>` y `scope`, listas de definición (`<dl>`, `<dt>`, `<dd>`) para pares nombre–valor y `<time datetime="...">` para fechas. Todas las fichas mantienen una misma estructura base.
+* **Multimedia:** Las imágenes de `assets/img/` incluyen atributo `alt` descriptivo, dimensiones explícitas (`width` y `height`) para evitar saltos de diseño y `<figcaption>` cuando llevan pie. Los recursos multimedia en `assets/media/` se integran con controles visibles y alternativa textual.
+* **Accesibilidad:** Incluye enlace de salto al contenido principal (`#main-content`) visible al recibir foco, navegación con `aria-label` y `aria-current="page"` en la sección activa, recorrido completo por teclado y foco visible mediante `:focus-visible`.
+* **Formulario:** Organizado con `<fieldset>` y `<legend>`, `<label for="...">` enlazados a cada control y validación nativa mediante `required`, `maxlength="3"`, `min`, `max`, `type="url"`, `type="number"` y `type="date"`.
 
 ## HTML de antes y de ahora
 
-* **Decisión elegida:** Estructura semántica moderna con `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>` y `<time datetime="...">`, en lugar de contenedores genéricos o marcado de presentación.
-* **Cómo se resolvía antes:** En versiones antiguas de HTML (como HTML 4.01 / XHTML 1.0), era habitual construir la estructura con múltiples `<div>` con nombres de clase arbitrarios (`<div id="header">`, `<div id="nav">`, `<div class="noticia">`), recurrir a tablas para maquetar o usar atributos visuales en etiquetas como `<font>`, `<center>` o `align`.
-* **Qué tienen en común:** Ambas versiones mantienen etiquetas fundamentales del documento (encabezados `<h1>`–`<h6>`, párrafos `<p>`, listas `<ul>`/`<ol>`/`<dl>`, enlaces `<a>`, imágenes `<img>` y tablas `<table>`) y persiguen representar información estructurada en la web.
-* **Qué aporta la forma actual:** Mejora la semántica real para navegadores, motores de búsqueda y tecnologías de asistencia (lectores de pantalla), hace el código más legible y permite que la presentación visual recaiga por completo en CSS.
+* **Decisión elegida:** Uso de etiquetas semánticas (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<time>`) separadas de la presentación visual.
+* **Cómo se resolvía antes:** En HTML clásico (como HTML 4.01 o XHTML 1.0) era habitual abusar de contenedores `<div>` con nombres arbitrarios, maquetar con tablas o emplear atributos de presentación (`align`, `bgcolor`, `<font>`) mezclados con el contenido.
+* **Qué tienen en común:** Ambas versiones conservan las estructuras esenciales del documento web (encabezados, párrafos, listas, enlaces, imágenes y tablas) y buscan organizar la información de forma legible.
+* **Qué aporta la forma actual:** Mejora la semántica para navegadores, buscadores y lectores de pantalla, facilita el mantenimiento del código y delega por completo el aspecto visual en CSS.
 
 ## Decisiones de CSS y separación de contenido y presentación
 
-* **Enfoque *mobile-first*:** Estilos base pensados primero para pantallas estrechas (como 360 px) y adaptados progresivamente con *media queries* (`@media (width >= 48rem)`), evitando desbordamientos horizontales y resolviendo la tabla comparativa en pantallas pequeñas con `overflow-x: auto`.
-* **Variables CSS y modo oscuro:** Definición de tokens en `:root` (`--bg`, `--surface`, `--fg`, `--accent`, `--border`), `color-scheme: light dark` y ajuste en `@media (prefers-color-scheme: dark)`.
-* **Maquetación y estados:** Uso de `box-sizing: border-box`, cuadrículas adaptables (`grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))`), Flexbox en cabecera/navegación, centrado interior en pantallas amplias (`padding-inline: max(1rem, calc((100% - 64rem) / 2 + 1rem))`), estados `:hover` y `:focus-visible`, y estilado de campos inválidos con `:user-invalid`.
-* **Ventaja de separar contenido y presentación (ejemplo real del proyecto):** En este proyecto, el catálogo (`catalogo.html`) y la tabla comparativa (`comparativa.html`) mantienen exactamente el mismo marcado HTML tanto en modo claro como en modo oscuro, y al pasar de móvil a escritorio reorganizan las tarjetas o la cabecera sin tocar una sola etiqueta HTML. Si mañana se decide cambiar la paleta o el espaciado de todas las fichas y tarjetas, basta con modificar las variables o reglas en `estilos.css`.
+* **Enfoque *mobile-first*:** Los estilos parten de pantallas estrechas (como 360 px) y escalan con `@media (width >= 48rem)`, sin desbordamientos horizontales y con `overflow-x: auto` en la tabla comparativa cuando el ancho es reducido.
+* **Variables CSS y modo oscuro:** Uso de variables en `:root` (`--bg`, `--surface`, `--fg`, `--accent`, `--border`), `color-scheme: light dark` y adaptación en `@media (prefers-color-scheme: dark)`.
+* **Maquetación y estados:** Aplicación de `box-sizing: border-box`, Grid adaptable (`repeat(auto-fit, minmax(16rem, 1fr))`), Flexbox en cabecera y navegación, centrado en pantallas amplias (`padding-inline: max(1rem, calc((100% - 64rem) / 2 + 1rem))`), estados `:hover` y `:focus-visible`, y marcado de campos inválidos con `:user-invalid`.
+* **Ventaja de separar contenido y presentación (ejemplo del proyecto):** En `catalogo.html` y `comparativa.html`, el marcado HTML permanece intacto al alternar entre modo claro y oscuro o al pasar de móvil a escritorio; los cambios de disposición, colores o espaciado se resuelven en `estilos.css` sin modificar el contenido.
 
-## Validación y accesibilidad
+## Validación, accesibilidad y sindicación
 
-* **Validación HTML y CSS:** *(Añade aquí los enlaces o resultados de las comprobaciones en el validador W3C HTML y W3C CSS sin errores, y justifica cualquier aviso si lo hubiera).*
-* **Revisión de accesibilidad:** Comprobación de navegación por teclado con `Tab`, foco visible, enlace de salto a `#main-content`, contraste en temas claro y oscuro, y revisión con Lighthouse / WAVE *(anota aquí los hallazgos y mejoras aplicadas tras el análisis)*.
-
-## Sindicación
-
-* *(Si dispones de canal RSS/Atom en el catálogo y enlazado desde `index.html`, indica aquí su ruta, valida que cumpla el estándar y adjunta la captura en un lector).*
-* **Para quién y por qué tiene sentido suscribirse:** Resulta útil para aficionados o seguidores de LaLiga que quieran consultar novedades, cambios en el catálogo o actualizaciones de equipos desde un lector de *feeds* sin tener que visitar manualmente el portal cada día, aprovechando que el canal agrupa entradas estructuradas con fecha y enlace directo a cada ficha.
+* **Validación HTML y CSS:** Todas las páginas HTML y `estilos.css` se revisan en los validadores oficiales del W3C (añade aquí los enlaces o capturas de validación sin errores y cualquier justificación de avisos).
+* **Accesibilidad:** Comprobación con teclado (`Tab`), contraste en modos claro y oscuro y auditoría con Lighthouse / WAVE (anota aquí los resultados y los ajustes realizados).
+* **Sindicación:** Indica aquí la URL del canal de sindicación del catálogo, su anuncio en la portada y la captura en un lector de *feeds*. Suscribirse resulta útil para seguidores de LaLiga que desean recibir actualizaciones de equipos y datos de forma centralizada y periódica sin revisar manualmente cada página.
 
 ---
 
 ## Apartado sobre la API
 
 * **Cómo se llama:** `football-data.org`
-* **Categoría:** Encontrada en la categoría de **Sports (Deportes / Fútbol)**.
+* **Categoría:** **Sports** (Deportes / Fútbol).
 * **Mantenimiento:** Desarrollada y mantenida por Daniel Freitag.
 * **Documentación oficial:** [Documentación de football-data.org](https://www.football-data.org/documentation)
-* **Condiciones de uso:** Ofrece un plan gratuito (*Free Tier*) con un límite de peticiones (habitualmente 10 solicitudes por minuto) que requiere el uso obligatorio de un token de autenticación (`X-Auth-Token`), además de opciones de suscripción de pago para mayor volumen y frecuencia de datos.
-* **Peticiones realizadas:** Peticiones HTTP GET para consultar información sobre competiciones, calendarios de partidos, clasificaciones de ligas (*standings*) y detalles de los equipos.
+* **Condiciones de uso:** Plan gratuito (*Free Tier*) sujeto a límite de peticiones por minuto y autenticación mediante cabecera `X-Auth-Token`, con atribución visible a la fuente de datos y planes superiores de pago si se requiere mayor cuota.
+* **Peticiones realizadas:** Consultas HTTP GET sobre competiciones, clasificaciones (*standings*), partidos y detalles de equipos de LaLiga.
 
 ---
 
 ## Tabla de campos de un elemento de la colección (Ejemplo: Objeto Partido / *Match*)
 
-Tomando como referencia la respuesta en formato JSON de un partido de fútbol dentro de la API, la tabla que relaciona los campos del JSON con su significado visual en la web es la siguiente:
+A partir de la estructura JSON de un partido devuelto por la API, cada campo se traduce en la interfaz con el siguiente sentido:
 
 | Campo del JSON | Tipo de dato | Qué es para el lector |
 | :--- | :--- | :--- |
-| `id` | Número | El identificador único del partido, que sirve para referenciar el encuentro de forma unívoca. |
-| `utcDate` | Texto (fecha) | La fecha y la hora oficial en formato UTC en la que está programado o se disputa el partido. |
-| `status` | Texto | El estado actual del encuentro (por ejemplo: `SCHEDULED`, `TIMED`, `IN_PLAY`, `FINISHED`), indicando si ya se jugó, se está jugando o está pendiente. |
-| `homeTeam.name` | Texto | El nombre oficial del equipo que actúa como local, situado a la izquierda en el marcador del partido. |
-| `awayTeam.name` | Texto | El nombre oficial del equipo visitante, situado a la derecha en el marcador del partido. |
-| `score.fullTime.home` / `score.fullTime.away` | Números | Los goles anotados por el equipo local y visitante al final del tiempo reglamentario, formando el resultado final visible en la tarjeta del partido. |
+| `id` | Número | Identificador único del partido para referenciarlo sin ambigüedad. |
+| `utcDate` | Texto (fecha) | Fecha y hora oficial en UTC en la que se disputa o está programado el encuentro. |
+| `status` | Texto | Estado del partido (`SCHEDULED`, `TIMED`, `IN_PLAY`, `FINISHED`, etc.), indicando si está pendiente, en juego o finalizado. |
+| `homeTeam.name` | Texto | Nombre del equipo local, mostrado a la izquierda en el marcador. |
+| `awayTeam.name` | Texto | Nombre del equipo visitante, mostrado a la derecha en el marcador. |
+| `score.fullTime.home` / `score.fullTime.away` | Números | Goles marcados por local y visitante al final del tiempo reglamentario. |
