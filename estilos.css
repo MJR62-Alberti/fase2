@@ -36,3 +36,16 @@ main {
     max-width: 64rem;
     margin: 0 auto;
 }
+
+header, footer {
+    background: #f1f5f9;
+    border-color: var(--border);
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+}
+
+footer {
+    border-top: 1px solid var(--border);
+}
