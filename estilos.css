@@ -240,7 +240,7 @@ button {
     font: inherit;
     font-weight: 600;
     background: var(--accent);
-    color: #fff;
+    color: var(--bg);
     border: 0;
     border-radius: 0.25rem;
     cursor: pointer;
