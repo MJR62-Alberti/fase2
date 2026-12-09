@@ -157,6 +157,8 @@ a[href="#main-content"]:focus-visible {
 }
 
 table {
+    display: block;
+    overflow-x: auto;
     width: 100%;
     border-collapse: collapse;
 }
