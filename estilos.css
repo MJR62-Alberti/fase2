@@ -159,3 +159,15 @@ th {
     background: #f1f5f9;
     font-weight: 700;
 }
+
+dl {
+    margin: 0 0 1rem;
+}
+
+dt {
+    font-weight: 700;
+}
+
+dd {
+    margin: 0 0 0.5rem;
+}
