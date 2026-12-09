@@ -214,6 +214,10 @@ input, select, textarea {
     border-radius: 0.25rem;
 }
 
+input:user-invalid, select:user-invalid, textarea:user-invalid {
+    border-color: #b91c1c;
+}
+
 input[type="checkbox"], input[type="radio"] {
     width: auto;
     margin-right: 0.4rem;
