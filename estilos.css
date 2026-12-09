@@ -256,3 +256,8 @@ button {
     border-radius: 0.25rem;
     cursor: pointer;
 }
+
+main {
+    padding-inline: max(1rem, calc((100% - 64rem) / 2 + 1rem));
+    max-width: none;
+}
