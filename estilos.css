@@ -214,6 +214,11 @@ input, select, textarea {
     border-radius: 0.25rem;
 }
 
+input[type="checkbox"], input[type="radio"] {
+    width: auto;
+    margin-right: 0.4rem;
+}
+
 button {
     padding: 0.5rem 1rem;
     font: inherit;
