@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <link rel="stylesheet" href="estilos.css">
     <meta charset="UTF-8">
+    <link rel="stylesheet" href="estilos.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Información detallada sobre la API football-data.org, licencias, atribuciones y transformación de datos para el proyecto de Lenguaje de Marcas.">
     <title>Sobre los datos - Fútbol Data LaLiga</title>
@@ -35,7 +35,7 @@
         <ul>
             <li><strong>Mantenimiento:</strong> Desarrollada y mantenida por Daniel Freitag.</li>
             <li><strong>Documentación oficial:</strong> <a href="https://www.football-data.org/documentation" target="_blank" rel="noopener">Documentación de football-data.org</a>.</li>
-            <li><strong>Condiciones de uso y licencia:</strong> Utiliza un plan gratuito (*Free Tier*) con un límite de peticiones por minuto y la obligación de incluir el token de autenticación (`X-Auth-Token`). Requiere atribución visible al proveedor de los datos deportivos.</li>
+            <li><strong>Condiciones de uso y licencia:</strong> Utiliza un plan gratuito (<em>Free Tier</em>) con un límite de peticiones por minuto y la obligación de incluir el token de autenticación (<code>X-Auth-Token</code>). Requiere atribución visible al proveedor de los datos deportivos.</li>
             <li><strong>Peticiones realizadas:</strong> Se han realizado solicitudes HTTP GET para consultar información de competiciones, calendarios, clasificaciones y detalles específicos de los equipos de LaLiga.</li>
         </ul>
     </section>
@@ -51,11 +51,11 @@
   "name": "Real Madrid CF",
   "shortName": "Real Madrid",
   "tla": "RMA",
-  <span class="hljs-attr">"crest"</span>: <span class="hljs-string">"https://crests.football-data.org/86.png"</span>,
+  "crest": "https://crests.football-data.org/86.png",
   "founded": 1902,
   "clubColors": "White / Blue"
 }
-            </code></pre>
+        </code></pre>
 
         <h3>2. Equivalente en HTML semántico</h3>
         <p>El fragmento anterior se ha transformado en el siguiente marcado estructurado dentro de la ficha del equipo:</p>
@@ -80,7 +80,7 @@
         &lt;/dl&gt;
     &lt;/section&gt;
 &lt;/article&gt;
-            </code></pre>
+        </code></pre>
     </section>
 </main>
 
