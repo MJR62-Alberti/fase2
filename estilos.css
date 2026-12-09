@@ -53,3 +53,7 @@ footer {
 a {
     color: var(--accent);
 }
+
+[aria-current="page"] {
+    font-weight: 700;
+}
