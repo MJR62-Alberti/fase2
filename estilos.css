@@ -27,3 +27,12 @@ img {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
+
+main, header, footer {
+    padding: 1rem;
+}
+
+main {
+    max-width: 64rem;
+    margin: 0 auto;
+}
