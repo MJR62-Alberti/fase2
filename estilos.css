@@ -154,3 +154,8 @@ th, td {
     border-bottom: 1px solid var(--border);
     text-align: left;
 }
+
+th {
+    background: #f1f5f9;
+    font-weight: 700;
+}
