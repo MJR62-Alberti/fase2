@@ -52,6 +52,10 @@ footer {
 
 a {
     color: var(--accent);
+    text-underline-offset: 0.2em;
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
 }
 
 [aria-current="page"] {
