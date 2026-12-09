@@ -92,3 +92,9 @@ section ul {
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     gap: 1rem;
 }
+
+article {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+}
