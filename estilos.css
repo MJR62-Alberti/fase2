@@ -7,6 +7,16 @@
     --border: #cbd5e1;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111827;
+        --surface: #1f2937;
+        --fg: #e5e7eb;
+        --accent: #93c5fd;
+        --border: #374151;
+    }
+}
+
 *, *::before, *::after {
     box-sizing: border-box;
 }
