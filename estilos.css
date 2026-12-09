@@ -4,3 +4,7 @@
     --accent: #1d3557;
     --border: #cbd5e1;
 }
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
