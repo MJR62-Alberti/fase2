@@ -178,10 +178,11 @@ dl {
 
 dt {
     font-weight: 700;
+    margin-top: 0.5rem;
 }
 
 dd {
-    margin: 0 0 0.5rem;
+    margin: 0;
 }
 
 figure {
