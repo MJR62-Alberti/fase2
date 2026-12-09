@@ -79,3 +79,7 @@ nav ul {
 nav a {
     white-space: nowrap;
 }
+
+section + section {
+    margin-top: 2rem;
+}
