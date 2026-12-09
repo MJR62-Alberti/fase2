@@ -111,3 +111,15 @@ header > p {
     margin: 0 0 0.5rem;
     font-weight: 700;
 }
+
+@media (width >= 48rem) {
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header > p {
+        margin-bottom: 0;
+    }
+}
