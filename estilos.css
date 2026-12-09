@@ -99,3 +99,7 @@ article {
     border-radius: 0.5rem;
     background: #f1f5f9;
 }
+
+article p:last-child {
+    margin-bottom: 0;
+}
